@@ -3,7 +3,7 @@ var game;
 var bgOnly = false,
   showcaseOnly = false;
 
-var version = "v1.19.0";
+var version = "v1.19.1";
 (() => {
   var e = {
       8465: (e, t, a) => {
@@ -48149,6 +48149,18 @@ var version = "v1.19.0";
               pathToLevel: [],
               maxFrames: 5314,
               difficulty: 4,
+            },
+            {
+              levelName: "Every Future",
+              levelFileName: "every-future",
+              author: "ExtraPulse",
+              song: hl.songs.rockinThatBass,
+              unlockedByIndex: null,
+              x: 0,
+              y: 0,
+              pathToLevel: [],
+              maxFrames: 10404,
+              difficulty: 6,
             }
           ],
           jl = [Dl, Bl, Fl, Yl, world5levels],
