@@ -48150,7 +48150,7 @@ var version = "v1.19.1";
               maxFrames: 5314,
               difficulty: 4,
             },
-            {
+            /*{
               levelName: "Every Future",
               levelFileName: "every-future",
               author: "ExtraPulse",
@@ -48161,7 +48161,7 @@ var version = "v1.19.1";
               pathToLevel: [],
               maxFrames: 10404,
               difficulty: 6,
-            }
+            }*/
           ],
           jl = [Dl, Bl, Fl, Yl, world5levels],
           Gl = Dl[0].levelName,
@@ -58352,6 +58352,7 @@ var version = "v1.19.1";
                               array: () => a,
                               key: (e, t) => t,
                             }),
+                            basicBGcover(e, t),
                           ];
                         }
                         case "world2":
