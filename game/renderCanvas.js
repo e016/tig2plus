@@ -10,22 +10,22 @@ var renderCanvas;
       },
       o: (e, t) => Object.prototype.hasOwnProperty.call(e, t),
       r: (e) => {
-        "undefined" != typeof Symbol &&
+        ("undefined" != typeof Symbol &&
           Symbol.toStringTag &&
           Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }),
-          Object.defineProperty(e, "__esModule", { value: true });
+          Object.defineProperty(e, "__esModule", { value: true }));
       },
     },
     t = {};
-  (() => {
+  ((() => {
     async function r(e, t, r) {
       await Promise.all([
         ...n(e, t.audioFileNames || [], r.audioElements, r.loadAudioFile),
         ...n(e, t.imageFileNames || [], r.imageElements, (e) =>
-          r.loadImageFile(e, false)
+          r.loadImageFile(e, false),
         ),
         ...n(e, t.imageFileNamesScaleNearestPixel || [], r.imageElements, (e) =>
-          r.loadImageFile(e, true)
+          r.loadImageFile(e, true),
         ),
       ]);
     }
@@ -39,12 +39,12 @@ var renderCanvas;
         const i = n(t).then((e) => {
           r[t].data = e;
         });
-        return (r[t] = { globalSpriteIds: [e], data: i }), i;
+        return ((r[t] = { globalSpriteIds: [e], data: i }), i);
       });
     }
     function i(e, t) {
-      o(e, t.audioElements, t.cleanupAudioFile),
-        o(e, t.imageElements, t.cleanupImageFile);
+      (o(e, t.audioElements, t.cleanupAudioFile),
+        o(e, t.imageElements, t.cleanupImageFile));
     }
     function o(e, t, r) {
       for (const n in t) {
@@ -64,7 +64,7 @@ var renderCanvas;
         rotation: e.rotation || 0,
         opacity: Math.min(
           1,
-          Math.max(0, null !== (t = e.opacity) && void 0 !== t ? t : 1)
+          Math.max(0, null !== (t = e.opacity) && void 0 !== t ? t : 1),
         ),
         scaleX: null !== (r = e.scaleX) && void 0 !== r ? r : 1,
         scaleY: null !== (n = e.scaleY) && void 0 !== n ? n : 1,
@@ -83,7 +83,7 @@ var renderCanvas;
         (a.rotation = t.rotation || 0),
         (a.opacity = Math.min(
           1,
-          Math.max(0, null !== (r = t.opacity) && void 0 !== r ? r : 1)
+          Math.max(0, null !== (r = t.opacity) && void 0 !== r ? r : 1),
         )),
         (a.scaleX = null !== (n = t.scaleX) && void 0 !== n ? n : 1),
         (a.scaleY = null !== (i = t.scaleY) && void 0 !== i ? i : 1),
@@ -106,7 +106,7 @@ var renderCanvas;
               height: e.height || 10,
               color: e.color || "black",
             },
-            e
+            e,
           );
         }
         case "textArray": {
@@ -121,7 +121,7 @@ var renderCanvas;
               strokeColor: e.strokeColor,
               strokeThickness: e.strokeThickness,
             },
-            e
+            e,
           );
         }
         case "circleArray": {
@@ -133,7 +133,7 @@ var renderCanvas;
               color: e.color || "black",
               gradient: e.gradient,
             },
-            e
+            e,
           );
         }
         case "lineArray": {
@@ -149,19 +149,19 @@ var renderCanvas;
               gradient: e.gradient,
               fillGradient: e.fillGradient,
             },
-            e
+            e,
           );
         }
         case "imageArray": {
           const e = t;
           return s(
             { testId: e.testId, width: e.width || 10, height: e.height || 10 },
-            e
+            e,
           );
         }
       }
     }
-    e.r(t), e.d(t, { run: () => ue });
+    (e.r(t), e.d(t, { run: () => ue }));
     const c = {
         identityMatrix: [1, 0, 0, 1, 0, 0],
         getNewIdentity3fv: function () {
@@ -210,15 +210,15 @@ var renderCanvas;
             b = c * d * i,
             S = d * n * a - p * i * s + t,
             E = p * n * a + d * i * s + r;
-          (u[0] = f * x + h * _),
+          ((u[0] = f * x + h * _),
             (u[1] = m * x + g * _),
             (u[2] = f * A + h * b),
             (u[3] = m * A + g * b),
             (u[4] = f * S + h * E + v),
-            (u[5] = m * S + g * E + y);
+            (u[5] = m * S + g * E + y));
         },
         toUniform3fvMut: function (e, t) {
-          (t[0] = e[0]),
+          ((t[0] = e[0]),
             (t[1] = e[1]),
             (t[2] = 0),
             (t[3] = e[2]),
@@ -226,7 +226,7 @@ var renderCanvas;
             (t[5] = 0),
             (t[6] = e[4]),
             (t[7] = e[5]),
-            (t[8] = 1);
+            (t[8] = 1));
         },
         scaleToUniform3fvMut: function (e, t, r, n) {
           const i = e[0],
@@ -235,7 +235,7 @@ var renderCanvas;
             s = e[3],
             l = e[4],
             c = e[5];
-          (n[0] = i * t),
+          ((n[0] = i * t),
             (n[1] = o * t),
             (n[2] = 0),
             (n[3] = a * r),
@@ -243,7 +243,7 @@ var renderCanvas;
             (n[5] = 0),
             (n[6] = l),
             (n[7] = c),
-            (n[8] = 1);
+            (n[8] = 1));
         },
         multiplyPooled: function (e, t) {
           const r = e[0],
@@ -269,15 +269,15 @@ var renderCanvas;
           );
         },
         getTranslateMatrixPooled: function (e, t) {
-          return (d[4] = e), (d[5] = t), d;
+          return ((d[4] = e), (d[5] = t), d);
         },
         getScaleMatrixPooled: function (e, t) {
-          return (p[0] = e), (p[3] = t), p;
+          return ((p[0] = e), (p[3] = t), p);
         },
         getRotateMatrixPooled: function (e) {
           const t = Math.sin(e),
             r = Math.cos(e);
-          return (f[0] = r), (f[1] = t), (f[2] = -t), (f[3] = r), f;
+          return ((f[0] = r), (f[1] = t), (f[2] = -t), (f[3] = r), f);
         },
         getScalePooled: function (e) {
           return (
@@ -324,12 +324,12 @@ var renderCanvas;
         -r.anchorY,
         n,
         i,
-        t
+        t,
       );
     }
     const v = [0, 0, 0, 0, 0, 0];
     function y(e, t, r = 1, n = 1) {
-      return g(e, v, t, r, n), v;
+      return (g(e, v, t, r, n), v);
     }
     const x = Math.PI / 180;
     function _(e, t, r, n, i, o, a, l, c, u, d, p, f, m) {
@@ -340,14 +340,14 @@ var renderCanvas;
         y = e.prevChildIdsSet,
         x = e.prevChildIds;
       let _ = 0;
-      p.startRenderSprite(h, g, null),
+      (p.startRenderSprite(h, g, null),
         b(v, e, r, n, i, o, l, c, u, d, p, f, m, (e) => {
-          (x[_] = e), _++, y.delete(e);
+          ((x[_] = e), _++, y.delete(e));
         }),
         p.endRenderSprite(n.removeFromStack()),
-        _ < x.length && (x.length = _);
+        _ < x.length && (x.length = _));
       for (const t of y)
-        A({ [t]: e.childContainers[t] }, u, r), delete e.childContainers[t];
+        (A({ [t]: e.childContainers[t] }, u, r), delete e.childContainers[t]);
       e.prevChildIdsSet.clear();
       for (const t of x) e.prevChildIdsSet.add(t);
       if (e.prevChildIdsSet.size < x.length) {
@@ -360,11 +360,11 @@ var renderCanvas;
         const o = e[n];
         if ("custom" === o.type) {
           const e = `${t}--${n}`;
-          A(o.childContainers, e, r),
+          (A(o.childContainers, e, r),
             o.loadFilesPromise &&
               o.loadFilesPromise.then(() => {
                 i(e, r.assetUtils);
-              });
+              }));
         }
         o.cleanup();
       }
@@ -392,7 +392,7 @@ var renderCanvas;
                   utils: r,
                 }),
                 updateSprite() {
-                  d.startNativeSprite(),
+                  (d.startNativeSprite(),
                     i.loop({
                       props: e.props,
                       state: e.state,
@@ -401,40 +401,40 @@ var renderCanvas;
                       spriteToGameCoords: (e, t, r) => {
                         const i = c.multiplyPooled(
                           n.getTopStack().transformationGameCoords,
-                          c.getTranslateMatrixPooled(e, t)
+                          c.getTranslateMatrixPooled(e, t),
                         );
-                        (r.x = i[4]), (r.y = i[5]);
+                        ((r.x = i[4]), (r.y = i[5]));
                       },
                     }),
-                    d.endNativeSprite();
+                    d.endNativeSprite());
                 },
                 cleanup() {
                   i.cleanup({ state: this.state, parentGlobalId: l });
                 },
               };
-              (t.childContainers[g.props.id] = e), (o = e);
+              ((t.childContainers[g.props.id] = e), (o = e));
             }
-            (o.props = g.props), o.updateSprite();
+            ((o.props = g.props), o.updateSprite());
           } else if ("pure" === g.type) {
             m(g.props.id);
             let e = t.childContainers[g.props.id];
-            (e && "pure" === e.type) ||
+            ((e && "pure" === e.type) ||
               ((e = P(g)), (t.childContainers[g.props.id] = e)),
-              F(e, g.props, n, r.size, u.nativeSpriteUtils.didResize, a, d);
+              F(e, g.props, n, r.size, u.nativeSpriteUtils.didResize, a, d));
           } else if ("custom" === g.type) {
             m(g.props.id);
             let e = false,
               c = t.childContainers[g.props.id];
             const h = `${l}--${g.props.id}`;
-            (c && "custom" === c.type) ||
+            ((c && "custom" === c.type) ||
               ((e = true),
               (c = E(g, r, i, o, n, t.prevTime, h, f)),
               (t.childContainers[g.props.id] = c)),
-              _(c, g.props, r, n, i, o, e, a, s, h, u, d, p, f);
+              _(c, g.props, r, n, i, o, e, a, s, h, u, d, p, f));
           } else if ("mutable" === g.type) {
             if (!g.props.id)
               throw Error(
-                "Mutable sprite must have id prop in non-Mutable Sprites"
+                "Mutable sprite must have id prop in non-Mutable Sprites",
               );
             m(g.props.id);
             let e = t.childContainers[g.props.id];
@@ -451,9 +451,9 @@ var renderCanvas;
             }
             for (const t in g.props) e.props[t] = g.props[t];
             const c = n.addToStack(e.props);
-            d.startRenderSprite(e.props, c, e.maskState),
+            (d.startRenderSprite(e.props, c, e.maskState),
               e.updateSprites(s),
-              d.endRenderSprite(n.removeFromStack());
+              d.endRenderSprite(n.removeFromStack()));
           } else
             d.renderTexture(n.getTopStack(), g, d.getInitTextureState(g), null);
       }
@@ -480,7 +480,7 @@ var renderCanvas;
             n(
               o.getStack((null == h ? void 0 : h.stackIndex) || 0)
                 .transformationGameCoords,
-              (null == h ? void 0 : h.inputs) || i()
+              (null == h ? void 0 : h.inputs) || i(),
             ),
           updateState: f,
           getContext: (e) => {
@@ -490,14 +490,14 @@ var renderCanvas;
           },
           preloadFiles: async (e) => {
             const n = r(l, e, t.assetUtils);
-            h ? (h.loadFilesPromise = n) : (g = n), await n;
+            (h ? (h.loadFilesPromise = n) : (g = n), await n);
           },
         }));
       const v = () => {
           let e = 0;
           for (; e < p.length; ) {
             const t = p[e];
-            (h.state = t(h.state)), e++;
+            ((h.state = t(h.state)), e++);
           }
           p.length = 0;
         },
@@ -516,14 +516,15 @@ var renderCanvas;
           loadFilesPromise: g,
           stackIndex: null,
           getSprites(e, r, i, a, s, l) {
-            v(),
-              null === this.stackIndex && (this.stackIndex = o.getStackIndex());
+            (v(),
+              null === this.stackIndex &&
+                (this.stackIndex = o.getStackIndex()));
             const c = (e) => {
               const t = l.find((t) => t.context === e);
               if (!t) throw Error("No context setup");
               return t.value;
             };
-            !i &&
+            (!i &&
               u.loop &&
               (this.state = u.loop({
                 props: e,
@@ -534,7 +535,7 @@ var renderCanvas;
                 getState: y,
                 getContext: c,
               })),
-              v();
+              v());
             let d = u[a];
             d || (d = "renderPXL" === a && u.renderXL ? u.renderXL : u.render);
             const p = d({
@@ -547,7 +548,7 @@ var renderCanvas;
               getContext: c,
               extrapolateFactor: s,
             });
-            return v(), p;
+            return (v(), p);
           },
           cleanup() {
             var e;
@@ -573,8 +574,8 @@ var renderCanvas;
             ? "renderPXL"
             : "renderXL"
           : i && r
-          ? "renderP"
-          : "render"
+            ? "renderP"
+            : "render"
       );
     }
     function T(e, t, r, n) {
@@ -582,41 +583,41 @@ var renderCanvas;
         case "mutable":
           e.updateSelf();
           const i = r.addToStack(e.props);
-          t.startRenderSprite(e.props, i, e.maskState),
+          (t.startRenderSprite(e.props, i, e.maskState),
             e.updateSprites(n),
-            t.endRenderSprite(r.removeFromStack());
+            t.endRenderSprite(r.removeFromStack()));
           break;
         case "mutableArray":
           e.updateSprites();
           for (const i in e.containersArray) {
             const o = e.containersArray[i],
               a = r.addToStack(o.props);
-            t.startRenderSprite(o.props, a, o.maskState),
+            (t.startRenderSprite(o.props, a, o.maskState),
               o.updateSprites(n),
-              t.endRenderSprite(r.removeFromStack());
+              t.endRenderSprite(r.removeFromStack()));
           }
           break;
         case "mutTexture":
-          e.updateTexture(),
+          (e.updateTexture(),
             t.renderTexture(
               r.getTopStack(),
               e.texture,
               e.textureState,
-              e.maskState
-            );
+              e.maskState,
+            ));
           break;
         case "mutOnChange":
           n = n || e.updateOnChange();
           for (const i of e.containers) T(i, t, r, n);
           break;
         case "mutArrayTexture":
-          e.updateTextureArray(),
+          (e.updateTextureArray(),
             t.renderTexture(
               r.getTopStack(),
               e.texture,
               e.textureState,
-              e.maskState
-            );
+              e.maskState,
+            ));
           break;
         case "mutRun":
           e.updateRun();
@@ -669,7 +670,7 @@ var renderCanvas;
           return (
             (e.props = Array.from({ length: t.length }).map((n, i) => {
               const o = l(e, e.newProps(t[i], i));
-              return null == r || r(o, t[i], i), o;
+              return (null == r || r(o, t[i], i), o);
             })),
             {
               type: "mutArrayTexture",
@@ -695,12 +696,12 @@ var renderCanvas;
                 else if (o < 0) {
                   let e = -o;
                   for (; e > 0; )
-                    e--, this.pooledProps.push(this.texture.props.pop());
+                    (e--, this.pooledProps.push(this.texture.props.pop()));
                 }
                 for (let n = 0; n < this.texture.props.length; n++) {
                   const i = this.texture.props[n];
-                  null == r || r(i, t[n], n),
-                    m && e.testId && (i.testId = e.testId(t[n], n));
+                  (null == r || r(i, t[n], n),
+                    m && e.testId && (i.testId = e.testId(t[n], n)));
                 }
               },
             }
@@ -724,7 +725,7 @@ var renderCanvas;
                 (this.containers = e
                   .sprites()
                   .map((e, i) =>
-                    R(e, t, n, o, a, u, `${d}--${r}-${i}`, p, f, m, h)
+                    R(e, t, n, o, a, u, `${d}--${r}-${i}`, p, f, m, h),
                   )
                   .filter(k)),
                 true)
@@ -759,7 +760,7 @@ var renderCanvas;
                   (this.containers = e
                     .trueSprites()
                     .map((e, r) =>
-                      R(e, t, n, o, a, u, `${d}--true-${r}`, p, f, m, h)
+                      R(e, t, n, o, a, u, `${d}--true-${r}`, p, f, m, h),
                     )
                     .filter(k)),
                   true)
@@ -771,7 +772,7 @@ var renderCanvas;
                     (this.containers = e
                       .falseSprites()
                       .map((e, r) =>
-                        R(e, t, n, o, a, u, `${d}--false-${r}`, p, f, m, h)
+                        R(e, t, n, o, a, u, `${d}--false-${r}`, p, f, m, h),
                       )
                       .filter(k)),
                     0)
@@ -812,9 +813,9 @@ var renderCanvas;
               spriteToGameCoords: (e, t, r) => {
                 const i = c.multiplyPooled(
                   n.getTopStack().transformationGameCoords,
-                  c.getTranslateMatrixPooled(e, t)
+                  c.getTranslateMatrixPooled(e, t),
                 );
-                (r.x = i[4]), (r.y = i[5]);
+                ((r.x = i[4]), (r.y = i[5]));
               },
             },
             s = {
@@ -823,12 +824,12 @@ var renderCanvas;
               state: o,
               updateSprite() {
                 var t;
-                f.startNativeSprite(),
+                (f.startNativeSprite(),
                   null === (t = e.update) ||
                     void 0 === t ||
                     t.call(e, this.props),
                   i.loop(a),
-                  f.endNativeSprite();
+                  f.endNativeSprite());
               },
               cleanup: () => {
                 i.cleanup({ state: s.state, parentGlobalId: d });
@@ -889,16 +890,16 @@ var renderCanvas;
                 )
                   continue;
                 const A = e.key(_, v);
-                (g[y] = A), y++;
+                ((g[y] = A), y++);
                 let b = this.containersArray[A];
-                b ||
+                (b ||
                   (x++,
                   (b = R(l(_, v), t, n, o, a, u, `${d}--${A}`, p, f, m, h)),
                   (this.containersArray[A] = b)),
                   null === (s = e.updateAll) ||
                     void 0 === s ||
                     s.call(e, b.props),
-                  null == i || i(b.props, c[v], v);
+                  null == i || i(b.props, c[v], v));
               }
               y < g.length && (g.length = y);
               const _ = g.length,
@@ -911,13 +912,13 @@ var renderCanvas;
                 const e = new Set(v);
                 for (const t of g) e.delete(t);
                 for (const t of e)
-                  this.containersArray[t].cleanup(),
-                    delete this.containersArray[t];
+                  (this.containersArray[t].cleanup(),
+                    delete this.containersArray[t]);
               }
-              (this.onPrevIdA = !this.onPrevIdA),
+              ((this.onPrevIdA = !this.onPrevIdA),
                 this.isOnSamePrevIdRef &&
                   ((this.isOnSamePrevIdRef = false),
-                  (this.prevIdsB = [...this.prevIdsB]));
+                  (this.prevIdsB = [...this.prevIdsB])));
             },
             cleanup() {
               for (const e in this.containersArray)
@@ -934,7 +935,7 @@ var renderCanvas;
             return t.value();
           }
           const { props: x } = e;
-          s(x, x), null === (g = e.update) || void 0 === g || g.call(e, x);
+          (s(x, x), null === (g = e.update) || void 0 === g || g.call(e, x));
           let _ = null;
           const A =
               null === (v = l.init) || void 0 === v
@@ -945,7 +946,7 @@ var renderCanvas;
                     getState: () => {
                       if (!_)
                         throw Error(
-                          "Cannot call getState synchronously in init"
+                          "Cannot call getState synchronously in init",
                         );
                       return _.state;
                     },
@@ -953,12 +954,12 @@ var renderCanvas;
                       o(
                         n.getStack((null == _ ? void 0 : _.stackIndex) || 0)
                           .transformationGameCoords,
-                        (null == _ ? void 0 : _.inputs) || a()
+                        (null == _ ? void 0 : _.inputs) || a(),
                       ),
                     getContext: y,
                     preloadFiles: async (e) => {
                       const n = r(d, e, t.assetUtils);
-                      _ ? (_.loadFilesPromise = n) : (c = n), await n;
+                      (_ ? (_.loadFilesPromise = n) : (c = n), await n);
                     },
                   }),
             b = {
@@ -969,7 +970,7 @@ var renderCanvas;
                 o(
                   n.getStack((null == _ ? void 0 : _.stackIndex) || 0)
                     .transformationGameCoords,
-                  (null == _ ? void 0 : _.inputs) || a()
+                  (null == _ ? void 0 : _.inputs) || a(),
                 ),
               getContext: y,
             };
@@ -990,7 +991,7 @@ var renderCanvas;
                     o(
                       n.getStack((null == _ ? void 0 : _.stackIndex) || 0)
                         .transformationGameCoords,
-                      (null == _ ? void 0 : _.inputs) || a()
+                      (null == _ ? void 0 : _.inputs) || a(),
                     ),
                   getContext: y,
                 })
@@ -1002,21 +1003,21 @@ var renderCanvas;
               },
               updateSprites(e) {
                 var t;
-                null === this.stackIndex &&
+                (null === this.stackIndex &&
                   (this.stackIndex = n.getStackIndex()),
-                  e || null === (t = l.loop) || void 0 === t || t.call(l, b);
+                  e || null === (t = l.loop) || void 0 === t || t.call(l, b));
                 for (const t of this.childContainers) T(t, f, n, e);
               },
               cleanup() {
                 var e;
                 for (const e of this.childContainers) e.cleanup();
-                null === (e = l.cleanup) ||
+                (null === (e = l.cleanup) ||
                   void 0 === e ||
                   e.call(l, { state: this.state, device: t }),
                   this.loadFilesPromise &&
                     this.loadFilesPromise.then(() => {
                       i(d, t.assetUtils);
-                    });
+                    }));
               },
               loadFilesPromise: c,
             }),
@@ -1040,7 +1041,7 @@ var renderCanvas;
             !t.shouldRerender(this.prevProps, e) &&
             !n
           )
-            return (this.prevProps = e), this.cache;
+            return ((this.prevProps = e), this.cache);
           let o = t[i];
           return (
             o || (o = "renderPXL" === i && t.renderXL ? t.renderXL : t.render),
@@ -1069,24 +1070,24 @@ var renderCanvas;
               const f = t[s];
               if (f)
                 if ("pure" === f.type) {
-                  (c[u] = f.props.id), u++, l.delete(f.props.id);
+                  ((c[u] = f.props.id), u++, l.delete(f.props.id));
                   let t = e.childContainers[f.props.id];
-                  (t && "pure" === t.type) ||
+                  ((t && "pure" === t.type) ||
                     ((t = P(f)), (e.childContainers[f.props.id] = t)),
                     (d[p] = F(t, f.props, r, n, i, o, a)),
-                    p++;
+                    p++);
                 } else
-                  a.renderTexture(
+                  (a.renderTexture(
                     r.getTopStack(),
                     f,
                     a.getInitTextureState(f),
-                    null
+                    null,
                   ),
                     (d[p] = f),
-                    p++;
+                    p++);
             }
-            p < d.length && (d.length = p),
-              a.endRenderSprite(r.removeFromStack());
+            (p < d.length && (d.length = p),
+              a.endRenderSprite(r.removeFromStack()));
             for (const t of l) delete e.childContainers[t];
             const f = { type: "cache", baseProps: s, items: d };
             if (
@@ -1130,17 +1131,17 @@ var renderCanvas;
     let M = [];
     const C = [1, 0, 0, 1, 0, 0];
     function U(e, t) {
-      (t.keysDown = L.keysDown),
+      ((t.keysDown = L.keysDown),
         (t.keysJustPressed = L.keysJustPressed),
         (t.pointer.pressed = L.pointer.pressed),
         (t.pointer.numberPressed = L.pointer.numberPressed),
         (t.pointer.justPressed = L.pointer.justPressed),
-        (t.pointer.justReleased = L.pointer.justReleased);
+        (t.pointer.justReleased = L.pointer.justReleased));
       const r = c.invertPooled(e);
       if (!r) return t;
-      (C[4] = L.pointer.x), (C[5] = L.pointer.y);
+      ((C[4] = L.pointer.x), (C[5] = L.pointer.y));
       const n = c.multiplyPooled(r, C);
-      return (t.pointer.x = n[4]), (t.pointer.y = n[5]), t;
+      return ((t.pointer.x = n[4]), (t.pointer.y = n[5]), t);
     }
     function N() {
       return {
@@ -1157,8 +1158,8 @@ var renderCanvas;
       };
     }
     function D(e) {
-      ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(
-        e.key
+      (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(
+        e.key,
       ) &&
         !(
           e.target instanceof HTMLTextAreaElement ||
@@ -1166,40 +1167,40 @@ var renderCanvas;
         ) &&
         e.preventDefault(),
         (L.keysDown[e.key] = true),
-        (L.keysJustPressed[e.key] = true);
+        (L.keysJustPressed[e.key] = true));
     }
     function B(e) {
       L.keysDown[e.key] = void 0;
     }
     function O(e, t, r) {
-      M.includes(r) || (M = [...M, r]),
+      (M.includes(r) || (M = [...M, r]),
         (L.pointer.pressed = true),
         (L.pointer.numberPressed = M.length),
         (L.pointer.justPressed = true),
         (L.pointer.x = e),
-        (L.pointer.y = t);
+        (L.pointer.y = t));
     }
     function Y(e, t) {
-      (L.pointer.x = e), (L.pointer.y = t);
+      ((L.pointer.x = e), (L.pointer.y = t));
     }
     function V(e, t, r) {
-      (M = M.filter((e) => e !== r)),
+      ((M = M.filter((e) => e !== r)),
         0 === M.length &&
           ((L.pointer.justPressed = false), (L.pointer.pressed = false)),
         (L.pointer.numberPressed = M.length),
         (L.pointer.justReleased = true),
         (L.pointer.x = e),
-        (L.pointer.y = t);
+        (L.pointer.y = t));
     }
     function G(e) {
-      (M = M.filter((t) => t !== e)),
+      ((M = M.filter((t) => t !== e)),
         (L.pointer.numberPressed = M.length),
         0 === M.length &&
-          ((L.pointer.justPressed = false), (L.pointer.pressed = false));
+          ((L.pointer.justPressed = false), (L.pointer.pressed = false)));
     }
     function X() {
       for (const e in L.keysJustPressed) L.keysJustPressed[e] = void 0;
-      (L.pointer.justPressed = false), (L.pointer.justReleased = false);
+      ((L.pointer.justPressed = false), (L.pointer.justReleased = false));
     }
     function z(e, t, r, n) {
       let i;
@@ -1262,7 +1263,7 @@ var renderCanvas;
       return {
         start: (t, r) => {
           const n = window.setTimeout(() => {
-              delete e[i], t();
+              (delete e[i], t());
             }, r),
             i = String(n);
           return (
@@ -1280,16 +1281,16 @@ var renderCanvas;
           const r = e[t];
           if (!r || r.isPaused) return;
           const n = Date.now() - r.timeStartedMs;
-          (r.timeRemainingMs -= n),
+          ((r.timeRemainingMs -= n),
             (r.isPaused = true),
-            window.clearTimeout(r.timeoutId);
+            window.clearTimeout(r.timeoutId));
         },
         resume: (t) => {
           const r = e[t];
           if (!r || !r.isPaused) return;
-          (r.timeStartedMs = Date.now()), (r.isPaused = false);
+          ((r.timeStartedMs = Date.now()), (r.isPaused = false));
           const n = window.setTimeout(() => {
-            delete e[t], r.callback();
+            (delete e[t], r.callback());
           }, r.timeRemainingMs);
           r.timeoutId = n;
         },
@@ -1305,7 +1306,7 @@ var renderCanvas;
         const { data: i } = r[n];
         if ("then" in i)
           throw Error(
-            `Audio file "${n}" did not finish loading before it was used`
+            `Audio file "${n}" did not finish loading before it was used`,
           );
         const { buffer: o, playState: a } = i;
         return {
@@ -1325,18 +1326,18 @@ var renderCanvas;
                   playbackRate: d = d,
                 } = s);
             const p = e.createBufferSource();
-            (p.buffer = o), (p.playbackRate.value = d);
+            ((p.buffer = o), (p.playbackRate.value = d));
             const f = e.createGain();
-            p.connect(f),
+            (p.connect(f),
               f.connect(e.destination),
-              f.gain.setValueAtTime(t.volume, e.currentTime);
+              f.gain.setValueAtTime(t.volume, e.currentTime));
             const m = null != l ? l : j(e, a);
             try {
               p.start(void 0, m);
             } catch (e) {
               return;
             }
-            (p.loop = c),
+            ((p.loop = c),
               (p.onended = () => {
                 var e;
                 if (!r[n]) return;
@@ -1347,7 +1348,7 @@ var renderCanvas;
                       ? void 0
                       : e.isPaused) ||
                   delete t.playState;
-              });
+              }));
             const h = a && !a.isPaused;
             (h && !u) ||
               (a && h && ((a.sample.onended = null), a.sample.stop()),
@@ -1372,7 +1373,9 @@ var renderCanvas;
               }));
           },
           getStatus: () =>
-            i.playState && false === i.playState.isPaused ? "playing" : "paused",
+            i.playState && false === i.playState.isPaused
+              ? "playing"
+              : "paused",
           getDuration: () => o.duration,
           getVolume: () => (i.playState ? i.playState.volume : 1),
           setVolume: (r) => {
@@ -1380,21 +1383,21 @@ var renderCanvas;
             if (n)
               if ("number" == typeof r) {
                 const i = Math.max(Math.min(1, r), 0);
-                (n.volume = i),
-                  n.gainNode.gain.setValueAtTime(i * t.volume, e.currentTime);
+                ((n.volume = i),
+                  n.gainNode.gain.setValueAtTime(i * t.volume, e.currentTime));
               } else {
                 const { type: i, fadeTo: o, fadeTime: a } = r,
                   s = Math.max(Math.min(1, o), 0);
-                (n.volume = s),
+                ((n.volume = s),
                   "linear" === i
                     ? n.gainNode.gain.linearRampToValueAtTime(
                         s * t.volume,
-                        e.currentTime + a
+                        e.currentTime + a,
                       )
                     : n.gainNode.gain.exponentialRampToValueAtTime(
                         s * t.volume,
-                        e.currentTime + a
-                      );
+                        e.currentTime + a,
+                      ));
               }
           },
         };
@@ -1451,11 +1454,13 @@ var renderCanvas;
         teal: "#008080",
         aqua: "#00ffff",
         orange: "#ffa500",
-        beige: "#f5f5dc"
+        beige: "#f5f5dc",
       },
       Z = { r: 0, g: 0, b: 0, a: 1 };
     function calculateRGB(e, t) {
-      e.startsWith("#") || e.startsWith('rgb') || (e = presetColors[e] || presetColors.black);
+      e.startsWith("#") ||
+        e.startsWith("rgb") ||
+        (e = presetColors[e] || presetColors.black);
       var rgb = Number.parseInt(e.slice(1), 16),
         r,
         g,
@@ -1463,18 +1468,20 @@ var renderCanvas;
         a = 1;
 
       if (e.startsWith("rgb")) {
-        var values = (e.split(e.includes('rgba') ? 'rgba(' : 'rgb('))[1].split(",");
-        (r = values[0] / 255),
+        var values = e
+          .split(e.includes("rgba") ? "rgba(" : "rgb(")[1]
+          .split(",");
+        ((r = values[0] / 255),
           (g = values[1] / 255),
           (b = +String(values[2]).replace(")", "") / 255),
-          (a = +String(values[3]).replace(")", ""));
-          Z.r = r * (t || 1),
-          Z.g = g * (t || 1),
-          Z.b = b * (t || 1),
-          Z.a = a * (t || 1);
+          (a = +String(values[3]).replace(")", "")));
+        ((Z.r = r * (t || 1)),
+          (Z.g = g * (t || 1)),
+          (Z.b = b * (t || 1)),
+          (Z.a = a * (t || 1)));
         return Z;
       } else {
-        (r = rgb >> 16), (g = (rgb >> 8) & 255), (b = 255 & rgb);
+        ((r = rgb >> 16), (g = (rgb >> 8) & 255), (b = 255 & rgb));
       }
       Z.a = 1;
       return (
@@ -1488,19 +1495,19 @@ var renderCanvas;
     }
     function te(e, t, r, n, i, o, a, s) {
       const l = t.colors.length;
-      e.uniform1i(r, 0),
+      (e.uniform1i(r, 0),
         e.uniform1f(n, l),
         "linearHoriz" === t.type
           ? (e.uniform1f(i, t.width / a), e.uniform1i(o, 1))
-          : (e.uniform1f(i, t.height / s), e.uniform1i(o, 0));
+          : (e.uniform1f(i, t.height / s), e.uniform1i(o, 0)));
     }
     function re(e, t) {
       const r = e.createTexture();
-      e.bindTexture(e.TEXTURE_2D, r),
+      (e.bindTexture(e.TEXTURE_2D, r),
         e.texParameteri(e.TEXTURE_2D, e.TEXTURE_WRAP_S, e.CLAMP_TO_EDGE),
         e.texParameteri(e.TEXTURE_2D, e.TEXTURE_WRAP_T, e.CLAMP_TO_EDGE),
         e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.LINEAR),
-        e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.LINEAR);
+        e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.LINEAR));
       const n = t.colors.length;
       return (
         e.texImage2D(
@@ -1520,16 +1527,16 @@ var renderCanvas;
               let a = trueA;
               if (e.opacities) {
                 const t = e.opacities[i];
-                void 0 !== t && (a = (t * (a)));
+                void 0 !== t && (a = t * a);
               }
               const l = 4 * i;
-              (t[l] = 255 * r),
+              ((t[l] = 255 * r),
                 (t[l + 1] = 255 * g),
                 (t[l + 2] = 255 * b),
-                (t[l + 3] = 255 * a);
+                (t[l + 3] = 255 * a));
             }
             return new Uint8Array(t);
-          })(t)
+          })(t),
         ),
         r
       );
@@ -1556,7 +1563,7 @@ var renderCanvas;
           const opacity = t.opacities[e];
           if (void 0 !== opacity) {
             const { r: e, g: t, b: i, a: alpha } = calculateRGB(n);
-            n = `rgba(${255 * e}, ${255 * t}, ${255 * i}, ${(alpha * opacity)})`;
+            n = `rgba(${255 * e}, ${255 * t}, ${255 * i}, ${alpha * opacity})`;
           }
         }
         const i = e / (t.colors.length - 1);
@@ -1575,7 +1582,7 @@ var renderCanvas;
           const n = K(
               e,
               "\nattribute vec2 a_position;\nattribute vec2 a_texcoord;\n\nuniform mat3 u_matrix;\nuniform mat3 u_texture_matrix;\n\nvarying vec2 v_texcoord;\n\nconst mat3 flipY = mat3(\n  1.0, 0.0, 0.0,\n  0.0, -1.0, 0.0,\n  0.0, 1.0, 1.0\n);\n\nvoid main() {\n  gl_Position = vec4(u_matrix * vec3(a_position, 1.0), 1.0);\n  v_texcoord = (flipY * u_texture_matrix * vec3(a_texcoord, 1.0)).xy;\n}",
-              "\nprecision mediump float;\n\nvarying vec2 v_texcoord;\n\nuniform sampler2D u_texture;\nuniform float u_opacity;\n\nvoid main() {\n  gl_FragColor = texture2D(u_texture, v_texcoord) * u_opacity;\n}\n"
+              "\nprecision mediump float;\n\nvarying vec2 v_texcoord;\n\nuniform sampler2D u_texture;\nuniform float u_opacity;\n\nvoid main() {\n  gl_FragColor = texture2D(u_texture, v_texcoord) * u_opacity;\n}\n",
             ),
             i = t.createVertexArrayOES();
           t.bindVertexArrayOES(i);
@@ -1586,7 +1593,7 @@ var renderCanvas;
             u = e.getUniformLocation(n, "u_texture"),
             d = e.getUniformLocation(n, "u_opacity"),
             p = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, p),
+          (e.bindBuffer(e.ARRAY_BUFFER, p),
             e.enableVertexAttribArray(o),
             e.vertexAttribPointer(o, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
@@ -1595,22 +1602,22 @@ var renderCanvas;
                 -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5,
                 0.5,
               ]),
-              e.STATIC_DRAW
-            );
+              e.STATIC_DRAW,
+            ));
           const f = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, f),
+          (e.bindBuffer(e.ARRAY_BUFFER, f),
             e.enableVertexAttribArray(a),
             e.vertexAttribPointer(a, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
               e.ARRAY_BUFFER,
               new Float32Array([0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1]),
-              e.STATIC_DRAW
+              e.STATIC_DRAW,
             ),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const m = c.getNewIdentity3fv(),
             h = c.getNewIdentity3fv();
           return function (o, a, p, f, g, v) {
-            o !== r.texture &&
+            (o !== r.texture &&
               (e.bindTexture(e.TEXTURE_2D, o), (r.texture = o)),
               n !== r.program &&
                 (e.useProgram(n), (r.program = n), t.bindVertexArrayOES(i)),
@@ -1623,21 +1630,21 @@ var renderCanvas;
                   a = Math.floor(i / r) % n,
                   s = c.multiplyPooled(
                     c.getTranslateMatrixPooled(o / r, (n - 1 - a) / n),
-                    c.getScaleMatrixPooled(1 / r, 1 / n)
+                    c.getScaleMatrixPooled(1 / r, 1 / n),
                   );
                 c.toUniform3fvMut(s, t);
               })(v, h),
               e.uniformMatrix3fv(l, false, h),
               e.uniform1i(u, 0),
               e.uniform1f(d, g),
-              e.drawArrays(e.TRIANGLES, 0, 6);
+              e.drawArrays(e.TRIANGLES, 0, 6));
           };
         })(e, r, h),
         x = (function (e, t, r, n) {
           const i = K(
               e,
               "\nattribute vec2 a_position;\nattribute vec2 a_texcoord;\nattribute vec4 a_matrix_abcd;\nattribute vec2 a_matrix_txty;\nattribute float a_opacity;\n\nvarying vec2 v_texcoord;\nvarying float v_opacity;\n\nconst mat3 flipY = mat3(\n  1.0, 0.0, 0.0,\n  0.0, -1.0, 0.0,\n  0.0, 1.0, 1.0\n);\n\nvoid main() {\n  mat3 matrix = mat3(\n    a_matrix_abcd.x, a_matrix_abcd.y, 0,\n    a_matrix_abcd.z, a_matrix_abcd.w, 0,\n    a_matrix_txty.x, a_matrix_txty.y, 1\n  );\n  gl_Position = vec4(matrix * vec3(a_position, 1.0), 1.0);\n  v_texcoord = (flipY * vec3(a_texcoord, 1.0)).xy;\n  v_opacity = a_opacity;\n}",
-              "\nprecision mediump float;\n\nvarying vec2 v_texcoord;\nvarying float v_opacity;\n\nuniform sampler2D u_texture;\n\nvoid main() {\n  gl_FragColor = texture2D(u_texture, v_texcoord) * v_opacity;\n}\n"
+              "\nprecision mediump float;\n\nvarying vec2 v_texcoord;\nvarying float v_opacity;\n\nuniform sampler2D u_texture;\n\nvoid main() {\n  gl_FragColor = texture2D(u_texture, v_texcoord) * v_opacity;\n}\n",
             ),
             o = r.createVertexArrayOES();
           r.bindVertexArrayOES(o);
@@ -1647,7 +1654,7 @@ var renderCanvas;
             c = e.getAttribLocation(i, "a_matrix_txty"),
             u = e.getAttribLocation(i, "a_opacity"),
             d = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, d),
+          (e.bindBuffer(e.ARRAY_BUFFER, d),
             e.enableVertexAttribArray(a),
             e.vertexAttribPointer(a, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
@@ -1656,25 +1663,25 @@ var renderCanvas;
                 -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5,
                 0.5,
               ]),
-              e.STATIC_DRAW
-            );
+              e.STATIC_DRAW,
+            ));
           const p = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, p),
+          (e.bindBuffer(e.ARRAY_BUFFER, p),
             e.enableVertexAttribArray(s),
             e.vertexAttribPointer(s, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
               e.ARRAY_BUFFER,
               new Float32Array([0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1]),
-              e.STATIC_DRAW
-            );
+              e.STATIC_DRAW,
+            ));
           const f = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, f),
+          (e.bindBuffer(e.ARRAY_BUFFER, f),
             e.enableVertexAttribArray(l),
             e.vertexAttribPointer(l, 4, e.FLOAT, false, 24, 0),
             t.vertexAttribDivisorANGLE(l, 1),
             e.enableVertexAttribArray(c),
             e.vertexAttribPointer(c, 2, e.FLOAT, false, 24, 16),
-            t.vertexAttribDivisorANGLE(c, 1);
+            t.vertexAttribDivisorANGLE(c, 1));
           const m = e.createBuffer();
           return (
             e.bindBuffer(e.ARRAY_BUFFER, m),
@@ -1683,7 +1690,7 @@ var renderCanvas;
             t.vertexAttribDivisorANGLE(u, 1),
             r.bindVertexArrayOES(null),
             function (a, s, l, c, u) {
-              a !== n.texture &&
+              (a !== n.texture &&
                 (e.bindTexture(e.TEXTURE_2D, a), (n.texture = a)),
                 i !== n.program &&
                   (e.useProgram(i), (n.program = i), r.bindVertexArrayOES(o)),
@@ -1699,21 +1706,21 @@ var renderCanvas;
                     const i = t[e],
                       a = y(r, i, i.width, i.height),
                       l = 6 * e,
-                    calcO = (i.opacity * n);
-                    ((o[l] = a[0])),
+                      calcO = i.opacity * n;
+                    ((o[l] = a[0]),
                       (o[l + 1] = a[1]),
                       (o[l + 2] = a[2]),
                       (o[l + 3] = a[3]),
                       (o[l + 4] = a[4]),
                       (o[l + 5] = a[5]),
-                      (s[e] = i.show ? calcO : 0);
+                      (s[e] = i.show ? calcO : 0));
                   }
                 })(s, u, l, c),
                 e.bindBuffer(e.ARRAY_BUFFER, f),
                 e.bufferData(e.ARRAY_BUFFER, s.matrices, e.DYNAMIC_DRAW),
                 e.bindBuffer(e.ARRAY_BUFFER, m),
                 e.bufferData(e.ARRAY_BUFFER, s.opacities, e.DYNAMIC_DRAW),
-                t.drawArraysInstancedANGLE(e.TRIANGLES, 0, 6, u.length);
+                t.drawArraysInstancedANGLE(e.TRIANGLES, 0, 6, u.length));
             }
           );
         })(e, t, r, h),
@@ -1721,7 +1728,7 @@ var renderCanvas;
           const n = K(
               e,
               "\nattribute vec2 a_position;\n\nuniform mat3 u_matrix;\n\nvoid main() {\n  gl_Position = vec4(u_matrix * vec3(a_position, 1.0), 1.0);\n}\n",
-              "\nprecision mediump float;\n\nuniform vec4 u_colour;\n\nvoid main() {\n  gl_FragColor = u_colour;\n}\n"
+              "\nprecision mediump float;\n\nuniform vec4 u_colour;\n\nvoid main() {\n  gl_FragColor = u_colour;\n}\n",
             ),
             i = t.createVertexArrayOES();
           t.bindVertexArrayOES(i);
@@ -1729,7 +1736,7 @@ var renderCanvas;
             a = e.getUniformLocation(n, "u_matrix"),
             s = e.getUniformLocation(n, "u_colour"),
             l = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, l),
+          (e.bindBuffer(e.ARRAY_BUFFER, l),
             e.enableVertexAttribArray(o),
             e.vertexAttribPointer(o, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
@@ -1738,24 +1745,25 @@ var renderCanvas;
                 -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5,
                 0.5,
               ]),
-              e.STATIC_DRAW
+              e.STATIC_DRAW,
             ),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const u = c.getNewIdentity3fv();
           return function (o, l, d, p, f) {
             n !== r.program &&
               (e.useProgram(n), (r.program = n), t.bindVertexArrayOES(i));
             const m = c.multiplyPooled(o, c.getScaleMatrixPooled(d, p));
-            c.toUniform3fvMut(m, u), e.uniformMatrix3fv(a, false, u);
-            const { r: h, g, b: v, a: alpha} = calculateRGB(l, f);
-            e.uniform4f(s, h, g, v, f * alpha), e.drawArrays(e.TRIANGLES, 0, 6);
+            (c.toUniform3fvMut(m, u), e.uniformMatrix3fv(a, false, u));
+            const { r: h, g, b: v, a: alpha } = calculateRGB(l, f);
+            (e.uniform4f(s, h, g, v, f * alpha),
+              e.drawArrays(e.TRIANGLES, 0, 6));
           };
         })(e, r, h),
         A = (function (e, t, r, n) {
           const i = K(
               e,
               "\nattribute vec2 a_position;\nattribute vec4 a_matrix_abcd;\nattribute vec2 a_matrix_txty;\nattribute vec4 a_colour;\n\nvarying vec4 v_colour;\n\nvoid main() {\n  mat3 matrix = mat3(\n    a_matrix_abcd.x, a_matrix_abcd.y, 0,\n    a_matrix_abcd.z, a_matrix_abcd.w, 0,\n    a_matrix_txty.x, a_matrix_txty.y, 1\n  );\n  gl_Position = vec4(matrix * vec3(a_position, 1.0), 1.0);\n  v_colour = a_colour;\n}\n",
-              "\nprecision mediump float;\n\nvarying vec4 v_colour;\n\nvoid main() {\n  gl_FragColor = v_colour;\n}\n"
+              "\nprecision mediump float;\n\nvarying vec4 v_colour;\n\nvoid main() {\n  gl_FragColor = v_colour;\n}\n",
             ),
             o = r.createVertexArrayOES();
           r.bindVertexArrayOES(o);
@@ -1764,7 +1772,7 @@ var renderCanvas;
             l = e.getAttribLocation(i, "a_matrix_txty"),
             c = e.getAttribLocation(i, "a_colour"),
             u = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, u),
+          (e.bindBuffer(e.ARRAY_BUFFER, u),
             e.enableVertexAttribArray(a),
             e.vertexAttribPointer(a, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
@@ -1773,16 +1781,16 @@ var renderCanvas;
                 -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5,
                 0.5,
               ]),
-              e.STATIC_DRAW
-            );
+              e.STATIC_DRAW,
+            ));
           const d = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, d),
+          (e.bindBuffer(e.ARRAY_BUFFER, d),
             e.enableVertexAttribArray(s),
             e.vertexAttribPointer(s, 4, e.FLOAT, false, 24, 0),
             t.vertexAttribDivisorANGLE(s, 1),
             e.enableVertexAttribArray(l),
             e.vertexAttribPointer(l, 2, e.FLOAT, false, 24, 16),
-            t.vertexAttribDivisorANGLE(l, 1);
+            t.vertexAttribDivisorANGLE(l, 1));
           const p = e.createBuffer();
           return (
             e.bindBuffer(e.ARRAY_BUFFER, p),
@@ -1791,7 +1799,7 @@ var renderCanvas;
             t.vertexAttribDivisorANGLE(c, 1),
             r.bindVertexArrayOES(null),
             function (a, s, l, c) {
-              i !== n.program &&
+              (i !== n.program &&
                 (e.useProgram(i), (n.program = i), r.bindVertexArrayOES(o)),
                 (function (e, t, r, n) {
                   const i = 6 * n.length;
@@ -1804,23 +1812,26 @@ var renderCanvas;
                     const i = n[e],
                       a = y(t, i, i.width, i.height),
                       l = 6 * e;
-                    (o[l] = a[0]),
+                    ((o[l] = a[0]),
                       (o[l + 1] = a[1]),
                       (o[l + 2] = a[2]),
                       (o[l + 3] = a[3]),
                       (o[l + 4] = a[4]),
-                      (o[l + 5] = a[5]);
+                      (o[l + 5] = a[5]));
                     const c = i.show ? r * i.opacity : 0,
                       { r: u, g: d, b: p, a: alpha } = calculateRGB(i.color, c),
                       f = 4 * e;
-                    (s[f] = u), (s[f + 1] = d), (s[f + 2] = p), (s[f + 3] = c * alpha);
+                    ((s[f] = u),
+                      (s[f + 1] = d),
+                      (s[f + 2] = p),
+                      (s[f + 3] = c * alpha));
                   }
                 })(s, a, l, c),
                 e.bindBuffer(e.ARRAY_BUFFER, d),
                 e.bufferData(e.ARRAY_BUFFER, s.matrices, e.DYNAMIC_DRAW),
                 e.bindBuffer(e.ARRAY_BUFFER, p),
                 e.bufferData(e.ARRAY_BUFFER, s.colours, e.DYNAMIC_DRAW),
-                t.drawArraysInstancedANGLE(e.TRIANGLES, 0, 6, c.length);
+                t.drawArraysInstancedANGLE(e.TRIANGLES, 0, 6, c.length));
             }
           );
         })(e, t, r, h),
@@ -1828,7 +1839,7 @@ var renderCanvas;
           const n = K(
               e,
               "\nattribute vec2 a_point;\n\nuniform mat3 u_matrix;\nuniform bool u_horizontal;\nuniform float u_ramp_width;\nuniform float u_gradient_length;\n\nvarying float ramp_distance;\n\nvoid main() {\n  float grad_coord = 0.0;\n\n  if (u_horizontal) {\n    grad_coord = a_point.x;\n  } else {\n    grad_coord = -a_point.y;\n  }\n\n  // grad_coord = -0.5 / 0.5 is edges of rect\n  // mixValue varies from 0 -> 1 along gradient length\n  float mixValue = 0.5 + grad_coord / u_gradient_length;\n\n  float rampPixelLength = 1.0 / u_ramp_width;\n\n  ramp_distance =\n    // Left offset to middle of pixel\n    rampPixelLength / 2.0 +\n    // Distance along ramp width\n    mixValue * (1.0 - rampPixelLength);\n\n  gl_Position = vec4(u_matrix * vec3(a_point, 1.0), 1.0);\n}\n",
-              "\nprecision mediump float;\n\nuniform sampler2D u_ramp_texture;\nuniform float u_opacity;\n\nvarying float ramp_distance;\n\nvoid main() {\n  gl_FragColor = texture2D(\n    u_ramp_texture,\n    vec2(ramp_distance, 0.5)\n  ) * u_opacity;\n}\n"
+              "\nprecision mediump float;\n\nuniform sampler2D u_ramp_texture;\nuniform float u_opacity;\n\nvarying float ramp_distance;\n\nvoid main() {\n  gl_FragColor = texture2D(\n    u_ramp_texture,\n    vec2(ramp_distance, 0.5)\n  ) * u_opacity;\n}\n",
             ),
             i = t.createVertexArrayOES();
           t.bindVertexArrayOES(i);
@@ -1840,7 +1851,7 @@ var renderCanvas;
             d = e.getUniformLocation(n, "u_horizontal"),
             p = e.getUniformLocation(n, "u_opacity"),
             f = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, f),
+          (e.bindBuffer(e.ARRAY_BUFFER, f),
             e.enableVertexAttribArray(o),
             e.vertexAttribPointer(o, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
@@ -1849,28 +1860,28 @@ var renderCanvas;
                 -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5,
                 0.5,
               ]),
-              e.STATIC_DRAW
+              e.STATIC_DRAW,
             ),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const m = c.getNewIdentity3fv();
           return function (o, f, h, g, v, y) {
-            f !== r.texture &&
+            (f !== r.texture &&
               (e.bindTexture(e.TEXTURE_2D, f), (r.texture = f)),
               n !== r.program &&
-                (e.useProgram(n), (r.program = n), t.bindVertexArrayOES(i));
+                (e.useProgram(n), (r.program = n), t.bindVertexArrayOES(i)));
             const x = c.multiplyPooled(o, c.getScaleMatrixPooled(g, v));
-            c.toUniform3fvMut(x, m),
+            (c.toUniform3fvMut(x, m),
               e.uniformMatrix3fv(a, false, m),
               e.uniform1f(p, y),
               te(e, h, s, l, u, d, g, v),
-              e.drawArrays(e.TRIANGLES, 0, 6);
+              e.drawArrays(e.TRIANGLES, 0, 6));
           };
         })(e, r, h),
         S = (function (e, t, r) {
           const n = K(
               e,
               "\nattribute vec2 a_origin;\nattribute vec2 a_point1;\nattribute vec2 a_point2;\n\nuniform mat3 u_matrix;\nuniform float u_half_thickness;\n\nvoid main() {\n  if (a_point1 == a_point2) {\n    // Avoid normalize a zero vector\n    gl_Position = vec4(u_matrix * vec3(a_origin, 1.0), 1.0);\n    return;\n  }\n\n  vec2 normal = normalize(a_point2 - a_point1);\n  vec2 tangent = vec2(-normal.y, normal.x);\n  vec2 pos = a_origin + tangent * u_half_thickness;\n\n  gl_Position = vec4(u_matrix * vec3(pos, 1.0), 1.0);\n}\n",
-              "\nprecision mediump float;\n\nuniform vec4 u_colour;\n\nvoid main() {\n  gl_FragColor = u_colour;\n}\n"
+              "\nprecision mediump float;\n\nuniform vec4 u_colour;\n\nvoid main() {\n  gl_FragColor = u_colour;\n}\n",
             ),
             i = t.createVertexArrayOES(),
             o = t.createVertexArrayOES(),
@@ -1881,7 +1892,7 @@ var renderCanvas;
             d = e.getUniformLocation(n, "u_half_thickness"),
             p = e.getUniformLocation(n, "u_colour"),
             f = e.createBuffer();
-          t.bindVertexArrayOES(i),
+          (t.bindVertexArrayOES(i),
             e.bindBuffer(e.ARRAY_BUFFER, f),
             e.enableVertexAttribArray(a),
             e.vertexAttribPointer(a, 2, e.FLOAT, false, 24, 8),
@@ -1895,7 +1906,7 @@ var renderCanvas;
             e.vertexAttribPointer(l, 2, e.FLOAT, false, 96, 0),
             e.disableVertexAttribArray(a),
             e.disableVertexAttribArray(s),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const m = c.getNewIdentity3fv();
           return function (a, s, l, h, g, v, y, x) {
             if (l.length <= 1) s.lineCaps = null;
@@ -1918,9 +1929,9 @@ var renderCanvas;
                     c = t[0][1];
                   for (let e = 0; e < t.length; e++) {
                     const r = 24 * e;
-                    (i = a), (o = s), (a = l), (s = c);
+                    ((i = a), (o = s), (a = l), (s = c));
                     const u = t[e + 1];
-                    u ? ([l, c] = u) : ((l = a), (c = s)),
+                    (u ? ([l, c] = u) : ((l = a), (c = s)),
                       (void 0 !== i && void 0 !== o) || ((i = a), (o = s)),
                       (n[r] = a),
                       (n[r + 1] = s),
@@ -1945,7 +1956,7 @@ var renderCanvas;
                       (n[r + 20] = l),
                       (n[r + 21] = c),
                       (n[r + 22] = a),
-                      (n[r + 23] = s);
+                      (n[r + 23] = s));
                   }
                 })(s, l),
                 e.bufferData(e.ARRAY_BUFFER, s.strokePath, e.DYNAMIC_DRAW),
@@ -1955,13 +1966,13 @@ var renderCanvas;
                 v)
               ) {
                 const { r, g: n, b: i, a: alpha } = calculateRGB(v, x);
-                e.uniform4f(p, r, n, i, x * alpha),
+                (e.uniform4f(p, r, n, i, x * alpha),
                   t.bindVertexArrayOES(o),
-                  e.drawArrays(e.TRIANGLE_FAN, 0, l.length);
+                  e.drawArrays(e.TRIANGLE_FAN, 0, l.length));
               }
               if (g) {
                 const { r, g: n, b: o, a: alpha } = calculateRGB(g, x);
-                e.uniform4f(p, r, n, o, x * alpha),
+                (e.uniform4f(p, r, n, o, x * alpha),
                   t.bindVertexArrayOES(i),
                   e.drawArrays(e.TRIANGLE_STRIP, 0, 4 * l.length),
                   "round" === y
@@ -1970,7 +1981,7 @@ var renderCanvas;
                           n = e[1],
                           i = e[e.length - 2],
                           o = e[e.length - 1];
-                        t.lineCaps ||
+                        (t.lineCaps ||
                           (t.lineCaps = [
                             {
                               x: 0,
@@ -1992,9 +2003,10 @@ var renderCanvas;
                           (t.lineCaps[1].x = o[0]),
                           (t.lineCaps[1].y = o[1]),
                           (t.lineCaps[1].angleRad =
-                            Math.atan2(o[1] - i[1], o[0] - i[0]) - Math.PI / 2);
+                            Math.atan2(o[1] - i[1], o[0] - i[0]) -
+                            Math.PI / 2));
                       })(l, s)
-                    : (s.lineCaps = null);
+                    : (s.lineCaps = null));
               } else s.lineCaps = null;
             }
           };
@@ -2003,7 +2015,7 @@ var renderCanvas;
           const n = K(
               e,
               "\nattribute vec2 a_point;\n\nuniform mat3 u_matrix;\nuniform bool u_horizontal;\nuniform float u_ramp_width;\nuniform float u_gradient_length;\n\nvarying float ramp_distance;\n\nvoid main() {\n  float grad_coord = 0.0;\n\n  if (u_horizontal) {\n    grad_coord = a_point.x;\n  } else {\n    grad_coord = -a_point.y;\n  }\n\n  // mixValue varies from 0 -> 1 along gradient length\n  float mixValue = 0.5 + grad_coord / u_gradient_length;\n\n  float rampPixelLength = 1.0 / u_ramp_width;\n\n  ramp_distance =\n    // Left offset to middle of pixel\n    rampPixelLength / 2.0 +\n    // Distance along ramp width\n    mixValue * (1.0 - rampPixelLength);\n\n  gl_Position = vec4(u_matrix * vec3(a_point, 1.0), 1.0);\n}\n",
-              "\nprecision mediump float;\n\nuniform sampler2D u_ramp_texture;\nuniform float u_opacity;\n\nvarying float ramp_distance;\n\nvoid main() {\n  gl_FragColor = texture2D(\n    u_ramp_texture,\n    vec2(ramp_distance, 0.5)\n  ) * u_opacity;\n}\n"
+              "\nprecision mediump float;\n\nuniform sampler2D u_ramp_texture;\nuniform float u_opacity;\n\nvarying float ramp_distance;\n\nvoid main() {\n  gl_FragColor = texture2D(\n    u_ramp_texture,\n    vec2(ramp_distance, 0.5)\n  ) * u_opacity;\n}\n",
             ),
             i = t.createVertexArrayOES();
           t.bindVertexArrayOES(i);
@@ -2015,10 +2027,10 @@ var renderCanvas;
             d = e.getUniformLocation(n, "u_horizontal"),
             p = e.getUniformLocation(n, "u_opacity"),
             f = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, f),
+          (e.bindBuffer(e.ARRAY_BUFFER, f),
             e.enableVertexAttribArray(o),
             e.vertexAttribPointer(o, 2, e.FLOAT, false, 0, 0),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const m = c.getNewIdentity3fv();
           return function (o, h, g, v, y, x) {
             v.length <= 1 ||
@@ -2036,7 +2048,7 @@ var renderCanvas;
                 for (let t = 0; t < e.length; t++) {
                   const [r, i] = e[t],
                     o = 2 * t;
-                  (n[o] = r), (n[o + 1] = i);
+                  ((n[o] = r), (n[o + 1] = i));
                 }
               })(v, h),
               e.bufferData(e.ARRAY_BUFFER, h.linePath, e.DYNAMIC_DRAW),
@@ -2051,7 +2063,7 @@ var renderCanvas;
           const n = K(
               e,
               "\n#define PI 3.1415926538\n\nattribute float a_vertex;\nuniform float u_num_vertex;\nuniform float u_radius;\nuniform float u_angle_multiplier;\n\nuniform mat3 u_matrix;\n\nvoid main() {\n  if (a_vertex < 0.0) {\n    // Origin\n    gl_Position = vec4(u_matrix * vec3(0.0, 0.0, 1.0), 1.0);\n    return;\n  }\n  float dr = a_vertex / u_num_vertex;\n  float angle = dr * PI * 2.0 * u_angle_multiplier;\n\n  vec2 position = vec2(cos(angle), sin(angle)) * u_radius;\n\n  gl_Position = vec4(u_matrix * vec3(position, 1.0), 1.0);\n}\n",
-              "\nprecision mediump float;\n\nuniform vec4 u_colour;\n\nvoid main() {\n  gl_FragColor = u_colour;\n}\n"
+              "\nprecision mediump float;\n\nuniform vec4 u_colour;\n\nvoid main() {\n  gl_FragColor = u_colour;\n}\n",
             ),
             i = t.createVertexArrayOES();
           t.bindVertexArrayOES(i);
@@ -2062,10 +2074,10 @@ var renderCanvas;
             u = e.getUniformLocation(n, "u_matrix"),
             d = e.getUniformLocation(n, "u_colour"),
             p = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, p),
+          (e.bindBuffer(e.ARRAY_BUFFER, p),
             e.enableVertexAttribArray(o),
             e.vertexAttribPointer(o, 1, e.FLOAT, false, 0, 0),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const f = c.getNewIdentity3fv();
           return function (o, m, h, g, v, y, x, _, A) {
             n !== r.program &&
@@ -2076,7 +2088,7 @@ var renderCanvas;
             const { scaleX: b, scaleY: S } = c.getScalePooled(o),
               E = Math.max(b * v, S * y) / 2,
               w = Math.ceil(Math.PI * g * E * x);
-            !(function (e, t) {
+            (!(function (e, t) {
               const r = t + 2;
               if (e.points.length !== r) {
                 e.points = new Float32Array(r);
@@ -2085,20 +2097,20 @@ var renderCanvas;
             })(m, w),
               e.bufferData(e.ARRAY_BUFFER, m.points, e.DYNAMIC_DRAW),
               c.toUniform3fvMut(o, f),
-              e.uniformMatrix3fv(u, false, f);
+              e.uniformMatrix3fv(u, false, f));
             const { r: T, g: R, b: P, a: alpha } = calculateRGB(h, _);
-            e.uniform4f(d, T, R, P, _ * alpha),
+            (e.uniform4f(d, T, R, P, _ * alpha),
               e.uniform1f(a, w),
               e.uniform1f(s, g),
               e.uniform1f(l, A ? 0.5 : 1),
-              e.drawArrays(e.TRIANGLE_FAN, 0, w + 2);
+              e.drawArrays(e.TRIANGLE_FAN, 0, w + 2));
           };
         })(e, r, h),
         T = (function (e, t, r) {
           const n = K(
               e,
               "\nattribute vec2 a_position;\nattribute vec2 a_texcoord;\n\nuniform mat3 u_matrix;\n\nvarying vec2 v_texcoord;\n\nconst mat3 flipY = mat3(\n  1.0, 0.0, 0.0,\n  0.0, -1.0, 0.0,\n  0.0, 1.0, 1.0\n);\n\nvoid main() {\n  gl_Position = vec4(u_matrix * vec3(a_position, 1.0), 1.0);\n  v_texcoord = (flipY * vec3(a_texcoord, 1.0)).xy;\n}",
-              "\nprecision mediump float;\n\nvarying vec2 v_texcoord;\n\nuniform sampler2D u_texture;\nuniform float u_opacity;\n\nvoid main() {\n  gl_FragColor = texture2D(u_texture, v_texcoord) * u_opacity;\n}\n"
+              "\nprecision mediump float;\n\nvarying vec2 v_texcoord;\n\nuniform sampler2D u_texture;\nuniform float u_opacity;\n\nvoid main() {\n  gl_FragColor = texture2D(u_texture, v_texcoord) * u_opacity;\n}\n",
             ),
             i = t.createVertexArrayOES();
           t.bindVertexArrayOES(i);
@@ -2108,7 +2120,7 @@ var renderCanvas;
             l = e.getUniformLocation(n, "u_texture"),
             u = e.getUniformLocation(n, "u_opacity"),
             d = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, d),
+          (e.bindBuffer(e.ARRAY_BUFFER, d),
             e.enableVertexAttribArray(o),
             e.vertexAttribPointer(o, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
@@ -2117,30 +2129,30 @@ var renderCanvas;
                 -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5,
                 0.5,
               ]),
-              e.STATIC_DRAW
-            );
+              e.STATIC_DRAW,
+            ));
           const p = e.createBuffer();
-          e.bindBuffer(e.ARRAY_BUFFER, p),
+          (e.bindBuffer(e.ARRAY_BUFFER, p),
             e.enableVertexAttribArray(a),
             e.vertexAttribPointer(a, 2, e.FLOAT, false, 0, 0),
             e.bufferData(
               e.ARRAY_BUFFER,
               new Float32Array([0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1]),
-              e.STATIC_DRAW
+              e.STATIC_DRAW,
             ),
-            t.bindVertexArrayOES(null);
+            t.bindVertexArrayOES(null));
           const f = c.getNewIdentity3fv();
           return function (o, a, d, p, m, h) {
-            e.bindTexture(e.TEXTURE_2D, o),
+            (e.bindTexture(e.TEXTURE_2D, o),
               (r.texture = o),
               n !== r.program &&
-                (e.useProgram(n), (r.program = n), t.bindVertexArrayOES(i));
+                (e.useProgram(n), (r.program = n), t.bindVertexArrayOES(i)));
             const g = c.multiplyPooled(a, c.getScaleMatrixPooled(d / h, p / h));
-            c.toUniform3fvMut(g, f),
+            (c.toUniform3fvMut(g, f),
               e.uniformMatrix3fv(s, false, f),
               e.uniform1i(l, 0),
               e.uniform1f(u, m),
-              e.drawArrays(e.TRIANGLES, 0, 6);
+              e.drawArrays(e.TRIANGLES, 0, 6));
           };
         })(e, r, h);
       function R(t, r, n, a, s) {
@@ -2148,26 +2160,26 @@ var renderCanvas;
         if (!t) return;
         if (e.isEnabled(e.STENCIL_TEST))
           throw Error("Nested masks not supported");
-        e.enable(e.STENCIL_TEST),
+        (e.enable(e.STENCIL_TEST),
           e.clear(e.STENCIL_BUFFER_BIT),
           e.stencilFunc(e.ALWAYS, 1, 255),
-          e.stencilOp(e.KEEP, e.KEEP, e.REPLACE);
+          e.stencilOp(e.KEEP, e.KEEP, e.REPLACE));
         const p = c.multiply(
           void 0 === a || void 0 === s || (0 === a && 0 === s)
             ? n
             : c.multiply(n, c.getTranslateMatrix(a, s)),
-          c.getTranslateMatrix(t.x, t.y)
+          c.getTranslateMatrix(t.x, t.y),
         );
         switch ((e.colorMask(false, false, false, false), t.type)) {
           case "circleMask":
-            null === r && (r = { value: null }),
+            (null === r && (r = { value: null }),
               "circleMask" !==
                 (null === (l = r.value) || void 0 === l ? void 0 : l.type) &&
                 (r.value = { type: "circleMask", points: new Float32Array() }),
-              w(p, r.value, "", t.radius, i, o, u, 1, false);
+              w(p, r.value, "", t.radius, i, o, u, 1, false));
             break;
           case "lineMask":
-            null === r && (r = { value: null }),
+            (null === r && (r = { value: null }),
               "lineMask" !==
                 (null === (d = r.value) || void 0 === d ? void 0 : d.type) &&
                 (r.value = {
@@ -2176,14 +2188,14 @@ var renderCanvas;
                   linePath: new Float32Array(),
                   strokePath: new Float32Array(),
                 }),
-              S(p, r.value, t.path, 0, void 0, " ", "butt", 1);
+              S(p, r.value, t.path, 0, void 0, " ", "butt", 1));
             break;
           case "rectangleMask":
             _(p, "", t.width, t.height, 1);
         }
-        e.colorMask(true, true, true, true),
+        (e.colorMask(true, true, true, true),
           e.stencilFunc(e.EQUAL, 1, 255),
-          e.stencilOp(e.KEEP, e.KEEP, e.KEEP);
+          e.stencilOp(e.KEEP, e.KEEP, e.KEEP));
       }
       function P() {
         e.disable(e.STENCIL_TEST);
@@ -2196,10 +2208,10 @@ var renderCanvas;
         const a = t.fillGradient;
         if (a) {
           const i = `${a.type}-${a.colors.join("")}-${(a.opacities || []).join(
-            ""
+            "",
           )}`;
           let o = F[i];
-          o
+          (o
             ? I.delete(i)
             : ((o = {
                 texture: re(e, a),
@@ -2208,7 +2220,7 @@ var renderCanvas;
                 align: "center",
               }),
               (F[i] = o)),
-            E(k, n, o.texture, t.path, a, t.opacity * r);
+            E(k, n, o.texture, t.path, a, t.opacity * r));
         }
         if (t.color || t.fillColor) {
           S(
@@ -2219,14 +2231,14 @@ var renderCanvas;
             t.color,
             t.fillColor,
             t.lineCap,
-            t.opacity * r
+            t.opacity * r,
           );
           const e = t.color;
           if (n.lineCaps && e)
             for (const a of n.lineCaps) {
               const n = c.multiplyPooled(
                   c.getTranslateMatrixPooled(a.x, a.y),
-                  c.getRotateMatrixPooled(a.angleRad)
+                  c.getRotateMatrixPooled(a.angleRad),
                 ),
                 s = c.multiplyPooled(k, n);
               w(
@@ -2238,7 +2250,7 @@ var renderCanvas;
                 o,
                 f,
                 t.opacity * r,
-                true
+                true,
               );
             }
         }
@@ -2278,12 +2290,12 @@ var renderCanvas;
                 r,
                 i,
                 (function (e, t, r, n) {
-                  return (e.font = n), e.measureText(t).width + 2 * r;
+                  return ((e.font = n), e.measureText(t).width + 2 * r);
                 })(r, f, m, p),
-                1.5 * a * ("middle" !== d ? 2 : 1)
+                1.5 * a * ("middle" !== d ? 2 : 1),
               ),
               (function (e, t, r, n, i, o, a, s, l) {
-                (e.font = t),
+                ((e.font = t),
                   (e.textBaseline = o),
                   (e.textAlign = "center"),
                   l &&
@@ -2291,18 +2303,18 @@ var renderCanvas;
                     (e.lineWidth = i),
                     e.strokeText(r, 0, 0)),
                   (e.fillStyle = s ? ie(e, s) : n),
-                  e.fillText(r, 0, 0);
+                  e.fillText(r, 0, 0));
               })(r, p, f, h, m, d, 0, e.gradient, e.strokeColor),
               u
             );
           })(t, n, m, s, u);
-          (p = {
+          ((p = {
             texture: ne(e, n),
             width: n.width,
             height: n.height,
             align: r,
           }),
-            (F[d] = p);
+            (F[d] = p));
         }
         const { align: f, width: h, height: g } = p;
         T(
@@ -2313,25 +2325,25 @@ var renderCanvas;
                 k,
                 c.getTranslateMatrixPooled(
                   (h / (2 * u)) * ("left" === f ? 1 : -1),
-                  0
-                )
+                  0,
+                ),
               ),
           h,
           g,
           t.opacity * r,
-          u
+          u,
         );
       }
       return {
         newFrame: () => {
-          e.clearColor(L, M, C, 1), e.clear(e.COLOR_BUFFER_BIT);
-          for (const t of I) e.deleteTexture(F[t].texture), delete F[t];
+          (e.clearColor(L, M, C, 1), e.clear(e.COLOR_BUFFER_BIT));
+          for (const t of I) (e.deleteTexture(F[t].texture), delete F[t]);
           I.clear();
           for (const e in F) I.add(e);
-          e.enable(e.BLEND), e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA);
+          (e.enable(e.BLEND), e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA));
         },
         endFrame: () => {
-          r.bindVertexArrayOES(null), (h.program = null), (h.texture = null);
+          (r.bindVertexArrayOES(null), (h.program = null), (h.texture = null));
         },
         startRenderSprite: (e, t, r) => {
           R(e.mask, r, t.transformation);
@@ -2377,7 +2389,7 @@ var renderCanvas;
                         r.props.width,
                         r.props.height,
                         r.props.opacity * t.opacity,
-                        "spriteSheet" === r.type ? r.props : null
+                        "spriteSheet" === r.type ? r.props : null,
                       );
                       break;
                     }
@@ -2393,7 +2405,7 @@ var renderCanvas;
                           n.opacities || []
                         ).join("")}`;
                         let o = F[i];
-                        o
+                        (o
                           ? I.delete(i)
                           : ((o = {
                               texture: re(e, n),
@@ -2408,15 +2420,15 @@ var renderCanvas;
                             n,
                             r.props.width,
                             r.props.height,
-                            r.props.opacity * t.opacity
-                          );
+                            r.props.opacity * t.opacity,
+                          ));
                       } else
                         _(
                           k,
                           r.props.color,
                           r.props.width,
                           r.props.height,
-                          r.props.opacity * t.opacity
+                          r.props.opacity * t.opacity,
                         );
                       break;
                     }
@@ -2430,7 +2442,7 @@ var renderCanvas;
                         o,
                         f,
                         r.props.opacity * t.opacity,
-                        false
+                        false,
                       );
                       break;
                     case "text":
@@ -2441,7 +2453,7 @@ var renderCanvas;
               } else {
                 if (0 === r.props.length) return;
                 const e = n;
-                R(r.mask, s, t.transformation),
+                (R(r.mask, s, t.transformation),
                   (function (e, t) {
                     const r = t.props.length - e.stateByIndex.length;
                     if (r > 0)
@@ -2452,7 +2464,7 @@ var renderCanvas;
                           strokePath: new Float32Array(),
                         });
                     else r < 0 && (e.stateByIndex.length = t.props.length);
-                  })(e, r);
+                  })(e, r));
                 for (let n = 0; n < r.props.length; n++) {
                   const i = r.props[n];
                   i.show &&
@@ -2464,14 +2476,14 @@ var renderCanvas;
             else {
               if (0 === r.props.length) return;
               const e = n;
-              R(r.mask, s, t.transformation),
+              (R(r.mask, s, t.transformation),
                 (function (e, t) {
                   const r = t.props.length - e.pointsByIndex.length;
                   if (r > 0)
                     for (let t = 0; t < r; t++)
                       e.pointsByIndex.push({ points: new Float32Array() });
                   else r < 0 && (e.pointsByIndex.length = t.props.length);
-                })(e, r);
+                })(e, r));
               for (let n = 0; n < r.props.length; n++) {
                 const a = r.props[n];
                 a.show &&
@@ -2485,7 +2497,7 @@ var renderCanvas;
                     o,
                     f,
                     a.opacity * t.opacity,
-                    false
+                    false,
                   ));
               }
               r.mask && P();
@@ -2502,10 +2514,10 @@ var renderCanvas;
           r.bindVertexArrayOES(null);
         },
         endNativeSprite: () => {
-          (h.program = null),
+          ((h.program = null),
             (h.texture = null),
             e.enable(e.BLEND),
-            e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA);
+            e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA));
         },
         getInitTextureState: (e) => {
           switch (e.type) {
@@ -2530,7 +2542,7 @@ var renderCanvas;
             case "circleArray":
               return {
                 pointsByIndex: Array.from({ length: e.array().length }).map(
-                  () => ({ points: new Float32Array() })
+                  () => ({ points: new Float32Array() }),
                 ),
               };
             case "lineArray":
@@ -2540,7 +2552,7 @@ var renderCanvas;
                     lineCaps: null,
                     linePath: new Float32Array(),
                     strokePath: new Float32Array(),
-                  })
+                  }),
                 ),
               };
             default:
@@ -2572,7 +2584,7 @@ var renderCanvas;
         if (!r) throw Error(`Image file "${t}" was not preloaded`);
         if ("then" in r.data)
           throw Error(
-            `Image file "${t}" did not finish loading before it was used`
+            `Image file "${t}" did not finish loading before it was used`,
           );
         return r.data;
       },
@@ -2586,22 +2598,22 @@ var renderCanvas;
       message5: o = "",
     }) {
       return new Promise((a) => {
-        new Promise((t) => {
+        (new Promise((t) => {
           let r = window.__replayGlobalCallbacks__;
-          r || ((r = {}), (window.__replayGlobalCallbacks__ = r)),
+          (r || ((r = {}), (window.__replayGlobalCallbacks__ = r)),
             (r[e] = (e) => {
               t(e);
-            });
+            }));
         }).then((t) => {
-          (window.__replayGlobalCallbacks__[e] = void 0), a(t);
+          ((window.__replayGlobalCallbacks__[e] = void 0), a(t));
         }),
-          window.Android.bridge(e, t, r, n, i, o);
+          window.Android.bridge(e, t, r, n, i, o));
       });
     }
     function ce(e) {
       return new Promise(function (t, r) {
         const n = new XMLHttpRequest();
-        (n.onload = function () {
+        ((n.onload = function () {
           t(new Response(n.response, { status: n.status }));
         }),
           (n.onerror = function () {
@@ -2609,7 +2621,7 @@ var renderCanvas;
           }),
           n.open("GET", e),
           (n.responseType = "arraybuffer"),
-          n.send(null);
+          n.send(null));
       });
     }
     function ue() {
@@ -2626,7 +2638,7 @@ var renderCanvas;
                 maxPixels: d,
               } = t || {},
               p = i || document.createElement("canvas");
-            i || document.body.appendChild(p), (p.id = "replay-canvas");
+            (i || document.body.appendChild(p), (p.id = "replay-canvas"));
             const f = document.createElement("canvas"),
               m = window.PointerEvent ? "pointerdown" : "touchstart",
               h = window.PointerEvent ? "pointermove" : "touchmove",
@@ -2641,15 +2653,15 @@ var renderCanvas;
               R = A.getExtension("OES_vertex_array_object");
             if (!R) return Error("WebGL VAO not supported");
             const P = R;
-            A.enable(A.BLEND),
+            (A.enable(A.BLEND),
               A.blendFunc(A.ONE, A.ONE_MINUS_SRC_ALPHA),
-              A.pixelStorei(A.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+              A.pixelStorei(A.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true));
             const F = new (window.AudioContext || window.webkitAudioContext)(),
               I = {
                 volume: 1,
                 setVolume(e) {
                   const t = Math.min(1, Math.max(0, e));
-                  (this.volume = t),
+                  ((this.volume = t),
                     window.clearTimeout(k),
                     (k = window.setTimeout(() => {
                       he.storage.setItem(J, String(t));
@@ -2663,10 +2675,10 @@ var renderCanvas;
                           void 0 === n ||
                           n.gainNode.gain.setValueAtTime(
                             o.playState.volume * r,
-                            e.currentTime
+                            e.currentTime,
                           );
                       }
-                    })(F, le, t);
+                    })(F, le, t));
                 },
               };
             let k,
@@ -2677,34 +2689,34 @@ var renderCanvas;
               K = 0,
               q = 0;
             const Q = () => {
-              document.hidden && M && ((K = C), F.suspend()),
+              (document.hidden && M && ((K = C), F.suspend()),
                 document.hidden ||
                   M ||
                   ((j = true),
                   setTimeout(() => {
-                    F.suspend(),
+                    (F.suspend(),
                       setTimeout(() => {
                         F.resume();
-                      }, 75);
+                      }, 75));
                   }, 75)),
-                (M = !document.hidden);
+                (M = !document.hidden));
             };
-            document.addEventListener(
+            (document.addEventListener(
               "keydown",
               (e) => {
                 L && !e.repeat && D(e);
               },
-              false
+              false,
             ),
               document.addEventListener(
                 "keyup",
                 (e) => {
                   L && B(e);
                 },
-                false
+                false,
               ),
               document.addEventListener("visibilitychange", Q, false),
-              window.addEventListener("resize", ae, false);
+              window.addEventListener("resize", ae, false));
             const Z = () => ae({ didScroll: true });
             let ee, te, re, ne, ie;
             function ae(t) {
@@ -2724,7 +2736,7 @@ var renderCanvas;
                   (null == a ? void 0 : a.width) || window.innerWidth,
                   (null == a ? void 0 : a.height) || window.innerHeight,
                   n,
-                  e.props.size
+                  e.props.size,
                 ));
               const o = window.devicePixelRatio || 1,
                 s = he.size.deviceWidth * o * me.resolution,
@@ -2737,18 +2749,18 @@ var renderCanvas;
                   (g = Math.round(he.size.deviceHeight * o * me.resolution)));
               const x = c / he.size.fullWidth;
               if (d && !me.hasSet && c * g > d && me.resolution > 0.15)
-                return (me.resolution -= 0.1), void ae();
-              (p.width = c),
+                return ((me.resolution -= 0.1), void ae());
+              ((p.width = c),
                 (p.height = g),
                 (p.style.width = `${he.size.deviceWidth}px`),
-                (p.style.height = `${he.size.deviceHeight}px`);
+                (p.style.height = `${he.size.deviceHeight}px`));
               const _ = e.props.defaultFont || se,
                 b = e.props.backgroundColor || "white",
                 S = he.size.width + 2 * he.size.widthMargin,
                 E = he.size.height + 2 * he.size.heightMargin,
                 w = oe(A, T, P, f, S, E, ce, _, b, x),
                 R = he.size.deviceWidth / S;
-              (fe.newFrame = w.newFrame),
+              ((fe.newFrame = w.newFrame),
                 (fe.endFrame = w.endFrame),
                 (fe.startRenderSprite = w.startRenderSprite),
                 (fe.endRenderSprite = w.endRenderSprite),
@@ -2789,7 +2801,7 @@ var renderCanvas;
                 })),
                 (ve.didResize = true),
                 (ve.scale = R),
-                (ve.size = he.size);
+                (ve.size = he.size));
               const F = (
                   ({
                     canvasOffsetLeft: e,
@@ -2829,7 +2841,7 @@ var renderCanvas;
                   e < -he.size.width / 2 - he.size.widthMargin ||
                   t > he.size.height / 2 + he.size.heightMargin ||
                   t < -he.size.height / 2 - he.size.heightMargin;
-              (te = (e) => {
+              ((te = (e) => {
                 if ("changedTouches" in e) {
                   L = false;
                   for (let t = 0; t < e.changedTouches.length; t++) {
@@ -2882,12 +2894,12 @@ var renderCanvas;
                 document.addEventListener(h, re, false),
                 document.addEventListener(v, ne, false),
                 document.addEventListener(y, ie, false),
-                (ee = he.size);
+                (ee = he.size));
             }
-            window.addEventListener("scroll", Z, false),
+            (window.addEventListener("scroll", Z, false),
               document.addEventListener("contextmenu", (e) => {
                 e.preventDefault();
-              });
+              }));
             const le = {},
               ce = {},
               ue = (e, t) => () => {
@@ -2910,37 +2922,37 @@ var renderCanvas;
                 loadImageFile: (e, t) =>
                   new Promise((r, n) => {
                     const i = new Image();
-                    i.addEventListener("load", () => {
+                    (i.addEventListener("load", () => {
                       r(
                         (function (e, t, r) {
                           const n = e.createTexture();
-                          e.bindTexture(e.TEXTURE_2D, n),
+                          (e.bindTexture(e.TEXTURE_2D, n),
                             e.texParameteri(
                               e.TEXTURE_2D,
                               e.TEXTURE_WRAP_S,
-                              e.CLAMP_TO_EDGE
+                              e.CLAMP_TO_EDGE,
                             ),
                             e.texParameteri(
                               e.TEXTURE_2D,
                               e.TEXTURE_WRAP_T,
-                              e.CLAMP_TO_EDGE
+                              e.CLAMP_TO_EDGE,
                             ),
                             r
                               ? (e.texParameteri(
                                   e.TEXTURE_2D,
                                   e.TEXTURE_MIN_FILTER,
-                                  e.NEAREST
+                                  e.NEAREST,
                                 ),
                                 e.texParameteri(
                                   e.TEXTURE_2D,
                                   e.TEXTURE_MAG_FILTER,
-                                  e.NEAREST
+                                  e.NEAREST,
                                 ))
                               : e.texParameteri(
                                   e.TEXTURE_2D,
                                   e.TEXTURE_MIN_FILTER,
-                                  e.LINEAR
-                                );
+                                  e.LINEAR,
+                                ));
                           const i = { texture: n, image: t };
                           return (
                             e.texImage2D(
@@ -2949,15 +2961,15 @@ var renderCanvas;
                               e.RGBA,
                               e.RGBA,
                               e.UNSIGNED_BYTE,
-                              t
+                              t,
                             ),
                             i
                           );
-                        })(A, i, t)
+                        })(A, i, t),
                       );
                     }),
                       i.addEventListener("error", n),
-                      (i.src = e);
+                      (i.src = e));
                   }).catch(ue("image", e)),
                 cleanupAudioFile: (e) => {
                   const { data: t } = le[e];
@@ -2990,10 +3002,10 @@ var renderCanvas;
                   return this.resolution;
                 },
                 set(e) {
-                  (this.resolution = e),
+                  ((this.resolution = e),
                     (this.hasSet = true),
                     ae(),
-                    he.storage.setItem(H, String(e));
+                    he.storage.setItem(H, String(e)));
                 },
               },
               he = (function (e, t, r, n, i, o) {
@@ -3005,7 +3017,7 @@ var renderCanvas;
                         document instanceof window.DocumentTouch)
                     ) ||
                     window.matchMedia(
-                      "(touch-enabled),(-webkit-touch-enabled),(-moz-touch-enabled),(-o-touch-enabled),(-ms-touch-enabled)"
+                      "(touch-enabled),(-webkit-touch-enabled),(-moz-touch-enabled),(-o-touch-enabled),(-ms-touch-enabled)",
                     ).matches,
                   log: console.log,
                   random: Math.random,
@@ -3046,7 +3058,7 @@ var renderCanvas;
                   },
                   alert: {
                     ok: (e, t) => {
-                      alert(e), null == t || t();
+                      (alert(e), null == t || t());
                     },
                     okCancel: (e, t) => {
                       t(confirm(e));
@@ -3067,8 +3079,8 @@ var renderCanvas;
                             new Error(
                               window.isSecureContext
                                 ? "Couldn't access clipboard"
-                                : "Clipboard only available on HTTPS or localhost"
-                            )
+                                : "Clipboard only available on HTTPS or localhost",
+                            ),
                           );
                     },
                   },
@@ -3084,24 +3096,24 @@ var renderCanvas;
                   (null == a ? void 0 : a.width) || window.innerWidth,
                   (null == a ? void 0 : a.height) || window.innerHeight,
                   n,
-                  e.props.size
+                  e.props.size,
                 ),
                 pe,
                 (null == r ? void 0 : r.device) || {
                   alert: {
                     ok: (e, t) => {
-                      (K = C), alert(e), (j = true), null == t || t();
+                      ((K = C), alert(e), (j = true), null == t || t());
                     },
                     okCancel: (e, t) => {
                       K = C;
                       const r = confirm(e);
-                      (j = true), t(r);
+                      ((j = true), t(r));
                     },
                   },
                 },
-                me
+                me,
               );
-            he.storage.getItem(H).then((e) => {
+            (he.storage.getItem(H).then((e) => {
               if (null !== e) {
                 const t = Number(e);
                 isNaN(t) || me.set(t);
@@ -3112,7 +3124,7 @@ var renderCanvas;
                   const t = Number(e);
                   !isNaN(t) && t >= 0 && t <= 1 && I.setVolume(t);
                 }
-              });
+              }));
             const ge = {
                 mutDevice: he,
                 getInputs: U,
@@ -3130,12 +3142,12 @@ var renderCanvas;
               };
             let ye = false;
             const xe = () => {
-              document.removeEventListener("keydown", xe, false),
+              (document.removeEventListener("keydown", xe, false),
                 document.removeEventListener(m, xe, false),
                 "suspended" === F.state && F.resume(),
                 (F.onstatechange = () => {
                   "suspended" !== F.state || document.hidden || F.resume();
-                });
+                }));
             };
             return (
               document.addEventListener("keydown", xe, false),
@@ -3159,7 +3171,7 @@ var renderCanvas;
                           opacity: 1,
                           transformation: c.getScaleMatrix(
                             2 / i.size.fullWidth,
-                            2 / i.size.fullHeight
+                            2 / i.size.fullHeight,
                           ),
                           transformationGameCoords: [...c.identityMatrix],
                           hasMask: false,
@@ -3171,13 +3183,13 @@ var renderCanvas;
                     p = {
                       addToStack: (e) => {
                         const t = l.stack[l.index];
-                        g(t.transformation, u, e),
+                        (g(t.transformation, u, e),
                           g(t.transformationGameCoords, d, e),
-                          l.index++;
+                          l.index++);
                         const r = l.stack[l.index];
                         if (r) {
-                          (r.opacity = t.opacity * e.opacity),
-                            (r.hasMask = null !== e.mask);
+                          ((r.opacity = t.opacity * e.opacity),
+                            (r.hasMask = null !== e.mask));
                           for (let e = 0; e < u.length; e++)
                             r.transformation[e] = u[e];
                           for (let e = 0; e < d.length; e++)
@@ -3193,12 +3205,12 @@ var renderCanvas;
                               transformation: r,
                               transformationGameCoords: n,
                             };
-                          return l.stack.push(i), i;
+                          return (l.stack.push(i), i);
                         }
                       },
                       removeFromStack: () => {
                         const e = l.stack[l.index];
-                        return l.index--, e;
+                        return (l.index--, e);
                       },
                       getStack: (e) => l.stack[e],
                       getStackIndex: () => l.index,
@@ -3221,7 +3233,7 @@ var renderCanvas;
                     getInitTextureState: e.render.getInitTextureState,
                     getInitMaskState: e.render.getInitMaskState,
                   };
-                  x.newFrame(),
+                  (x.newFrame(),
                     _(
                       f,
                       r.props,
@@ -3236,9 +3248,9 @@ var renderCanvas;
                       t,
                       x,
                       s,
-                      []
+                      [],
                     ),
-                    x.endFrame();
+                    x.endFrame());
                   const A = () => null,
                     b = () => null,
                     T = () => null,
@@ -3252,22 +3264,21 @@ var renderCanvas;
                     {
                       runNextFrame(n, u) {
                         const d = n - v;
-                        (v = n), (y += d);
+                        ((v = n), (y += d));
                         let h = Math.round(y / S);
                         for (
                           t.nativeSpriteUtils.didResize &&
                           (l.stack[0].transformation = c.getScaleMatrix(
                             2 / i.size.fullWidth,
-                            2 / i.size.fullHeight
+                            2 / i.size.fullHeight,
                           ));
                           h > 0;
-
                         ) {
-                          (y -= S), h--;
+                          ((y -= S), h--);
                           const n = y / S,
                             l = w(i.size, m),
                             c = 0 === h;
-                          c && x.isEmpty
+                          (c && x.isEmpty
                             ? ((x.isEmpty = false),
                               (x.newFrame = e.render.newFrame),
                               (x.endFrame = e.render.endFrame),
@@ -3304,11 +3315,11 @@ var renderCanvas;
                               t,
                               x,
                               s,
-                              []
+                              [],
                             ),
                             x.endFrame(),
                             (t.nativeSpriteUtils.didResize = false),
-                            u();
+                            u());
                         }
                       },
                     }
@@ -3316,7 +3327,7 @@ var renderCanvas;
                 })(ge, { nativeSpriteMap: o, nativeSpriteUtils: ve }, e);
                 let u = null;
                 function d() {
-                  null == l || l(), window.requestAnimationFrame(p);
+                  (null == l || l(), window.requestAnimationFrame(p));
                 }
                 function p(e) {
                   ye ||
@@ -3333,7 +3344,7 @@ var renderCanvas;
               })(),
               {
                 cleanup: function () {
-                  (p.width = p.width),
+                  ((p.width = p.width),
                     i || document.body.removeChild(p),
                     (ye = true),
                     document.removeEventListener("keydown", D, false),
@@ -3341,7 +3352,7 @@ var renderCanvas;
                     document.removeEventListener("visibilitychange", Q, false),
                     window.removeEventListener("resize", ae, false),
                     window.removeEventListener("scroll", Z, false),
-                    ae({ cleanup: true });
+                    ae({ cleanup: true }));
                 },
                 audioElements: le,
                 imageElements: ce,
@@ -3397,14 +3408,14 @@ var renderCanvas;
                         new Error(
                           window.isSecureContext
                             ? "Couldn't access clipboard"
-                            : "Clipboard only available on HTTPS or localhost"
-                        )
+                            : "Clipboard only available on HTTPS or localhost",
+                        ),
                       );
                   return;
                   le({ id: "__internalReplayClipboardCopy", message: e }).then(
                     () => {
                       t();
-                    }
+                    },
                   );
                 },
               },
@@ -3431,5 +3442,5 @@ var renderCanvas;
         : Error("Game is not defined");
     }
   })(),
-    (renderCanvas = t);
+    (renderCanvas = t));
 })();

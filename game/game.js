@@ -3,7 +3,7 @@ var game;
 var bgOnly = false,
   showcaseOnly = false;
 
-var version = "v1.19.1";
+var version = "v1.19.2";
 (() => {
   var e = {
       8465: (e, t, a) => {
@@ -46150,6 +46150,13 @@ var version = "v1.19.1";
                 bpm: 120,
                 fileName: "audio/tracks/creo-carnivores.mp3",
               },
+              aruzbaTravel: {
+                name: "Aruzba Travel",
+                author: "Extra Pulse Jr.",
+                bpm: 170,
+                fileName: "audio/tracks/extrapulse-aruzba-travel.mp3",
+                length: "8 mins",
+              },
               
             },
             getSnippetName: (e) => e.replace("audio/tracks", "audio/snippets"),
@@ -49973,6 +49980,7 @@ var version = "v1.19.1";
             e[(e.ParadiseOnE = 68)] = "ParadiseOnE";
             e[(e.Rattlesnake = 69)] = "Rattlesnake";
             e[(e.Essence = 70)] = "Essence";
+            e[(e.AruzbaTravel = 71)] = "AruzbaTravel";
           })(Nd || (Nd = {})),
           (function (e) {
             ((e[(e.World1 = 0)] = "World1"),
@@ -50941,6 +50949,7 @@ var version = "v1.19.1";
             [Nd.ParadiseOnE]: hl.songs.paradiseOnE,
             [Nd.Rattlesnake]: hl.songs.rattlesnake,
             [Nd.Essence]: hl.songs.essence,
+            [Nd.AruzbaTravel]: hl.songs.aruzbaTravel
           },
           Hd = {
             [ld.Rot0]: 0,
